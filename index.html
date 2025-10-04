@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ALM Embalagens</title>
+    <link rel="icon" type="image/png" href="imagem/Imagem1.jpg"/>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family:    'Roboto', Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #f7f7f7;
+            color: #222;
+        }
+            /* Splash screen */
+            #splash {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100vw;
+                height: 100vh;
+                background: #005baa;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                z-index: 9999;
+                transition: opacity 0.5s;
+            }
+            #splash img {
+                width: 160px;
+                height: 160px;
+                border-radius: 50%;
+                box-shadow: 0 4px 24px rgba(0,0,0,0.12);
+                border: 3px solid #fff;
+                background: #fff;
+                object-fit: contain;
+            }
+                header {
+                    background: #005baa;
+                    color: #fff;
+                    padding: 30px 0 20px 0;
+                    text-align: center;
+                }
+                .header-content {
+                    display: flex;
+                    flex-direction: column;
+                    align-items: center;
+                    justify-content: center;
+                    gap: 10px;
+                    text-align: center;
+                }
+                .header-logo h1,
+                .header-logo p {
+                    text-align: center;
+                    width: 100%;
+                }
+                .header-logo nav {
+                    text-align: center;
+                    width: 100%;
+                }
+                .header-logo {
+                    display: flex;
+                    flex-direction: column;
+                    align-items: center;
+                    justify-content: center;
+                    flex: 1;
+                    text-align: center;
+                }
+                .header-img {
+                    width: 170px;
+                    height: 170px;
+                    object-fit: contain;
+                    border-radius: 50%;
+                    margin-left: 30px;
+                    margin-bottom: 0;
+                    margin-top: 10px;
+                    margin-right: 60px;
+                }
+                header h1 {
+                    margin: 0;
+                    font-size: 2.5rem;
+                    text-align: center;
+
+                }
+                nav {
+                    margin-top: 15px;
+                    text-align: center;
+                }
+
+                nav {
+                    margin-top: 15px;
+                    text-align: center;
+                }
+        nav {
+            margin-top: 15px;
+        }
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            margin: 0 18px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: color 0.2s;
+        }
+        nav a:hover {
+            color: #ffd600;
+            text-decoration: underline; 
+            font-family: sans-serif;
+        }
+        .container {
+            max-width: 1100px;
+            margin: 0 auto 40px auto;
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.07);
+            padding: 30px 25px;
+        }
+        .produtos {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            justify-items: center;
+        }
+        .produto {
+            background: #f1f1f1;
+            border-radius: 12px;
+            box-shadow: 0 1px 8px rgba(0,0,0,0.08);
+            width: 280px;
+            padding: 28px 18px 22px 18px;
+            text-align: center;
+            transition: box-shadow 0.2s, transform 0.15s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        /* Carrinho de compras */
+        .cart-btn {
+            position: fixed;
+            top: 30px;
+            right: 40px;
+            background: #005baa;
+            color: #fff;
+            border: none;
+            border-radius: 50%;
+            width: 54px;
+            height: 54px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            cursor: pointer;
+            z-index: 1100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.13);
+            transition: background 0.2s;
+        }
+        .cart-btn:hover { background: #003f7d; }
+        .cart-count {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            background: #ffd600;
+            color: #005baa;
+            border-radius: 50%;
+            width: 22px;
+            height: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            font-weight: bold;
+            border: 2px solid #fff;
+        }
+        .cart-modal-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            background: rgba(0,0,0,0.25);
+            z-index: 1200;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+        .cart-modal {
+            background: #fff;
+            border-radius: 12px;
+            max-width: 400px;
+            width: 95vw;
+            padding: 28px 18px 18px 18px;
+            box-shadow: 0 4px 32px rgba(0,0,0,0.18);
+            position: relative;
+        }
+        .cart-modal h2 {
+            color: #005baa;
+            font-size: 1.4rem;
+            margin-top: 0;
+            margin-bottom: 18px;
+            text-align: center;
+        }
+        .cart-modal ul {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 18px 0;
+            max-height: 220px;
+            overflow-y: auto;
+        }
+        .cart-modal li {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-size: 1.05rem;
+        }
+        .cart-modal .remove-btn {
+            background: #ffd600;
+            color: #005baa;
+            border: none;
+            border-radius: 5px;
+            padding: 3px 10px;
+            font-size: 0.95rem;
+            cursor: pointer;
+            margin-left: 10px;
+        }
+        .cart-modal .remove-btn:hover { background: #ffb300; }
+        .cart-modal .close-btn {
+            position: absolute;
+            top: 10px;
+            right: 16px;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: #005baa;
+            cursor: pointer;
+        }
+        .cart-modal .finalizar-btn {
+            background: #005baa;
+            color: #fff;
+            border: none;
+            border-radius: 7px;
+            padding: 12px 0;
+            font-size: 1.13rem;
+            font-weight: 700;
+            width: 100%;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: background 0.2s;
+        }
+        .cart-modal .finalizar-btn:hover { background: #003f7d; }
+        @media (max-width: 1000px) {
+            .produtos {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        @media (max-width: 700px) {
+            .produtos {
+                grid-template-columns: 1fr;
+            }
+        }
+        .quantidade-input {
+            width: 80px;
+            height: 38px;
+            margin-bottom: 12px;
+            text-align: center;
+            border-radius: 7px;
+            border: 1.5px solid #bbb;
+            font-size: 1.1rem;
+            margin-top: 2px;
+        }
+        .produto:hover {
+            box-shadow: 0 4px 16px rgba(0,91,170,0.13);
+        }
+        .produto img {
+            width: 140px;
+            height: 140px;
+            object-fit: contain;
+            margin-bottom: 16px;
+        }
+        .produto h3 {
+            margin: 10px 0 8px 0;
+            font-size: 1.25rem;
+        }
+        .produto p {
+            font-size: 1.08rem;
+            color: #444;
+            margin-bottom: 4px;
+            margin-top: 0;
+        }
+        .produto .preco {
+            color: #005baa;
+            font-weight: bold;
+            font-size: 1.18rem;
+            margin: 10px 0 14px 0;
+        }
+        .produto button {
+            background: #005baa;
+            color: #fff;
+            border: none;
+            border-radius: 7px;
+            padding: 13px 28px;
+            font-size: 1.13rem;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.15s;
+            font-weight: 700;
+            margin-top: 2px;
+        }
+        .produto button:hover {
+            background: #003f7d;
+        }
+        section {
+            margin-bottom: 50px;
+        }
+        #contato form {
+            display: flex;
+            flex-direction: column;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+        #contato input, #contato textarea {
+            margin-bottom: 15px;
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            font-size: 1rem;
+        }
+        #contato button {
+            background: #005baa;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            padding: 10px 0;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        #contato button:hover {
+            background: #003f7d;
+        }
+        footer {
+            background: #005baa;
+            color: #fff;
+            text-align: center;
+            padding: 18px 0;
+            margin-top: 40px;
+        }
+        @media (max-width: 800px) {
+            .produtos {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+
+        h2{
+    text-align: center;
+    color: #005baa;
+        }
+
+img{
+    width: 150px;
+    height: auto;
+    margin-top: 15px;
+    align-content: right;
+    align-items: right;
+}
+        html {
+            scroll-behavior: smooth;
+        }
+
+        img{
+
+            border-radius: 50%;
+            border: 2px solid #fff; 
+
+        }
+
+        h3{
+            color: #005baa;
+        }
+
+        
+
+        
+
+      
+
+
+
+    </style>
+</head>
+<body>
+    <button class="cart-btn" onclick="abrirCarrinho()" title="Ver carrinho">
+        🛒
+        <span class="cart-count" id="cart-count">0</span>
+    </button>
+    <div class="cart-modal-bg" id="cart-modal-bg">
+        <div class="cart-modal">
+            <button class="close-btn" onclick="fecharCarrinho()">&times;</button>
+            <h2>Seu Carrinho</h2>
+            <ul id="cart-list"></ul>
+            <button class="finalizar-btn" onclick="finalizarCompra()">Finalizar Compra</button>
+        </div>
+    </div>
+    
+    <header>
+        <div class="header-content">
+            <img class="header-img" src="imagem/Imagem1.jpg" alt="Logo ALM Embalagens" style="margin: 0 auto; display: block;">
+            <div class="header-logo">
+                <nav>
+                    <a href="#produtos">Produtos</a>|
+                    <a href="#contato">Contato</a>|
+                    <a href="#compra">Comprar</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+        <div id="splash">
+            <div style="display: flex; flex-direction: column; align-items: center;">
+                <img src="imagem/Imagem1.jpg" alt="Logo ALM Embalagens">
+                <span style="color: #fff; font-size: 1.35rem; font-weight: 500; margin-top: 22px; text-shadow: 0 2px 8px #003f7d; letter-spacing: 0.5px;">Confiança para o seu Negócio!</span>
+            </div>
+        </div>
+        <div id="site-content" style="display:none;">
+    <div class="container">
+        <section id="produtos">
+            <h2 style="text-decoration: underline; font-size: 2.7rem;">Nossos Produtos:</h2>
+            <div class="produtos">
+                <!-- PRODUTOS ÚNICOS, SEM DUPLICAÇÃO, COM BOTÃO DE CARRINHO -->
+                <!-- ...mantenha apenas um bloco de cada produto, troque o botão para Adicionar ao Carrinho (ver instrução anterior)... -->
+
+                <div class="produto">
+                    <img src="https://global.cdn.magazord.com.br/hagapack/img/2022/07/produto/196/25.png" >
+                    <h3>Embalagem Térmica para Assados e Grelhados P</h3>
+                    <p style="font-style: italic;font-size: 16px">Dimensão: 218 x 250 com sanfona de 30 em cada lateral</p>
+                    <p>Esta embalagem térmica é ideal para pequenas porções (linguicinhas, pedaços de carnes, sobrecoxas assadas etc). Suporta até 1,5 kg. Compatível com micro-ondas: aqueça direto na embalagem
+                        <p style="font-style: italic;"><b>Pacote com 50 unidades</b> </p>
+                    <div class="preco">R$ 34,50</div>
+                    <input type="number" min="1" value="1" class="quantidade-input" style="width:60px; margin-bottom:8px; text-align:center; border-radius:5px; border:1px solid #ccc;">
+                    <button onclick="adicionarAoCarrinho(this, 'Embalagem Térmica para Assados e Grelhados P', 34.50)">Adicionar ao Carrinho</button>
+                </div>
+                <div class="produto">
+                    <img src="imagem/saco m.png" >
+                    <h3>Embalagem Térmica para Assados e Grelhados M</h3>
+                     <p style="font-style: italic;font-size: 16px">Dimensão: 220 x 350 com sanfona de 30 em cada lateral</p>
+                     <p>Esta embalagem térmica é ideal para frangos assados, carnes, linguicinhas e peixes. Suporta até 3 kg. Compatível com micro-ondas: aqueça direto na embalagem
+                    <p style="font-style: italic;"><b>Pacote com 50 unidades</b> </p>
+                    <div class="preco">R$ 40,00</div>
+                    <br>
+                    <input type="number" min="1" value="1" class="quantidade-input" style="width:60px; margin-bottom:8px; text-align:center; border-radius:5px; border:1px solid #ccc;">
+                    <button onclick="adicionarAoCarrinho(this, 'Embalagem Térmica para Assados e Grelhados M', 40.00)">Adicionar ao Carrinho</button>
+                </div>
+                <div class="produto">
+                    <img src="https://hagapack.cdn.magazord.com.br/img/2022/11/produto/787/168.png?ims=fit-in/600x600/filters:fill(white)" alt="Embalagem Térmica G">
+                    <h3>Embalagem Térmica para Assados e Grelhados G</h3>
+                     <p style="font-style: italic;font-size: 16px">Dimensão: 220 x 380 com sanfona de 30 em cada lateral</p>
+                     <p>Esta embalagem térmica é ideal para frangos assados, carnes, linguicinhas e peixes. Suporta até 5 kg. Compatível com micro-ondas: aqueça direto na embalagem
+                    <p style="font-style: italic;"><b>Pacote com 50 unidades</b> </p>
+                    <div class="preco">R$ 41,00</div>
+                    <br>
+                    <input type="number" min="1" value="1" class="quantidade-input" style="width:60px; margin-bottom:8px; text-align:center; border-radius:5px; border:1px solid #ccc;">
+                    <button onclick="adicionarAoCarrinho(this, 'Embalagem Térmica para Assados e Grelhados G', 41.00)">Adicionar ao Carrinho</button>
+                </div>
+                <div class="produto">
+                    <img src="https://cdn-icons-png.flaticon.com/512/1046/1046882.png" alt="Sacola Branca Fresco">
+                    <h3>Sacola Branca Fresco</h3>
+                    <p>Perfeito para pequenas porções, fácil de transportar e reutilizável.</p>
+                     <p style="font-style: italic;"><b>Pacote com 1000 unidades</b> </p>
+                    <div class="preco">R$ 49,90</div>
+                    <input type="number" min="1" value="1" class="quantidade-input" style="width:60px; margin-bottom:8px; text-align:center; border-radius:5px; border:1px solid #ccc;">
+                    <button onclick="adicionarAoCarrinho(this, 'Sacola Branca Fresco', 49.90)">Adicionar ao Carrinho</button>
+                </div>
+                <div class="produto">
+                    <img src="https://cdn-icons-png.flaticon.com/512/1046/1046880.png" alt="Caixa Térmica 20L">
+                    <h3>Caixa Térmica 20L</h3>
+                    <p>Grande capacidade para festas, eventos e transporte de grandes volumes.</p>
+                    <div class="preco">R$ 99,90</div>
+                    <input type="number" min="1" value="1" class="quantidade-input" style="width:60px; margin-bottom:8px; text-align:center; border-radius:5px; border:1px solid #ccc;">
+                    <button onclick="adicionarAoCarrinho(this, 'Caixa Térmica 20L', 99.90)">Adicionar ao Carrinho</button>
+                </div>
+                <div class="produto">
+                    <img src="https://cdn-icons-png.flaticon.com/512/1046/1046872.png" alt="Bolsa Térmica Premium">
+                    <h3>Bolsa Térmica Premium 8L</h3>
+                    <p>Design moderno, alça reforçada e isolamento térmico superior.</p>
+                    <div class="preco">R$ 54,90</div>
+                    <input type="number" min="1" value="1" class="quantidade-input" style="width:60px; margin-bottom:8px; text-align:center; border-radius:5px; border:1px solid #ccc;">
+                    <button onclick="adicionarAoCarrinho(this, 'Bolsa Térmica Premium 8L', 54.90)">Adicionar ao Carrinho</button>
+                </div>
+                <div class="produto">
+                    <img src="https://cdn-icons-png.flaticon.com/512/1046/1046876.png" alt="Saco Térmico Delivery">
+                    <h3>Saco Térmico Delivery 10L</h3>
+                    <p>Ideal para entregas de alimentos, mantém a temperatura por mais tempo.</p>
+                    <div class="preco">R$ 24,90</div>
+                    <input type="number" min="1" value="1" class="quantidade-input" style="width:60px; margin-bottom:8px; text-align:center; border-radius:5px; border:1px solid #ccc;">
+                    <button onclick="adicionarAoCarrinho(this, 'Saco Térmico Delivery 10L', 24.90)">Adicionar ao Carrinho</button>
+                </div>
+                <div class="produto">
+                    <img src="https://cdn-icons-png.flaticon.com/512/1046/1046878.png" alt="Caixa Térmica Compacta">
+                    <h3>Caixa Térmica Compacta 5L</h3>
+                    <p>Compacta, leve e fácil de transportar. Ideal para pequenas refeições e lanches.</p>
+                    <div class="preco">R$ 29,90</div>
+                    <input type="number" min="1" value="1" class="quantidade-input" style="width:60px; margin-bottom:8px; text-align:center; border-radius:5px; border:1px solid #ccc;">
+                    <button onclick="adicionarAoCarrinho(this, 'Caixa Térmica Compacta 5L', 29.90)">Adicionar ao Carrinho</button>
+                </div>
+                <div class="produto">
+                    <img src="https://cdn-icons-png.flaticon.com/512/1046/1046881.png" alt="Bolsa Térmica Fitness">
+                    <h3>Bolsa Térmica Fitness 3L</h3>
+                    <p>Perfeita para marmitas e refeições saudáveis no dia a dia.</p>
+                    <div class="preco">R$ 22,90</div>
+                    <input type="number" min="1" value="1" class="quantidade-input" style="width:60px; margin-bottom:8px; text-align:center; border-radius:5px; border:1px solid #ccc;">
+                    <button onclick="adicionarAoCarrinho(this, 'Bolsa Térmica Fitness 3L', 22.90)">Adicionar ao Carrinho</button>
+                </div> 
+
+                 <div class="produto">
+                    <img src="https://cdn-icons-png.flaticon.com/512/1046/1046872.png" alt="Bolsa Térmica Premium">
+                    <h3>Bolsa Térmica Premium 8L</h3>
+                    <p>Design moderno, alça reforçada e isolamento térmico superior.</p>
+                    <div class="preco">R$ 54,90</div>
+                    <input type="number" min="1" value="1" class="quantidade-input" style="width:60px; margin-bottom:8px; text-align:center; border-radius:5px; border:1px solid #ccc;">
+                    <button onclick="adicionarAoCarrinho(this, 'Bolsa Térmica Premium 8L', 54.90)">Adicionar ao Carrinho</button>
+                </div>
+                <div class="produto">
+                    <img src="https://cdn-icons-png.flaticon.com/512/1046/1046876.png" alt="Saco Térmico Delivery">
+                    <h3>Saco Térmico Delivery 10L</h3>
+                    <p>Ideal para entregas de alimentos, mantém a temperatura por mais tempo.</p>
+                    <div class="preco">R$ 24,90</div>
+                    <input type="number" min="1" value="1" class="quantidade-input" style="width:60px; margin-bottom:8px; text-align:center; border-radius:5px; border:1px solid #ccc;">
+                    <button onclick="adicionarAoCarrinho(this, 'Saco Térmico Delivery 10L', 24.90)">Adicionar ao Carrinho</button>
+                </div>
+                <div class="produto">
+                    <img src="https://cdn-icons-png.flaticon.com/512/1046/1046878.png" alt="Caixa Térmica Compacta">
+                    <h3>Caixa Térmica Compacta 5L</h3>
+                    <p>Compacta, leve e fácil de transportar. Ideal para pequenas refeições e lanches.</p>
+                    <div class="preco">R$ 29,90</div>
+                    <input type="number" min="1" value="1" class="quantidade-input" style="width:60px; margin-bottom:8px; text-align:center; border-radius:5px; border:1px solid #ccc;">
+                    <button onclick="adicionarAoCarrinho(this, 'Caixa Térmica Compacta 5L', 29.90)">Adicionar ao Carrinho</button>
+                </div>
+                <div class="produto">
+                    <img src="https://cdn-icons-png.flaticon.com/512/1046/1046881.png" alt="Bolsa Térmica Fitness">
+                    <h3>Bolsa Térmica Fitness 3L</h3>
+                    <p>Perfeita para marmitas e refeições saudáveis no dia a dia.</p>
+                    <div class="preco">R$ 22,90</div>
+                    <input type="number" min="1" value="1" class="quantidade-input" style="width:60px; margin-bottom:8px; text-align:center; border-radius:5px; border:1px solid #ccc;">
+                    <button onclick="adicionarAoCarrinho(this, 'Bolsa Térmica Fitness 3L', 22.90)">Adicionar ao Carrinho</button>
+                </div>
+
+                 <div class="produto">
+                    <img src="https://cdn-icons-png.flaticon.com/512/1046/1046872.png" alt="Bolsa Térmica Premium">
+                    <h3>Bolsa Térmica Premium 8L</h3>
+                    <p>Design moderno, alça reforçada e isolamento térmico superior.</p>
+                    <div class="preco">R$ 54,90</div>
+                    <input type="number" min="1" value="1" class="quantidade-input" style="width:60px; margin-bottom:8px; text-align:center; border-radius:5px; border:1px solid #ccc;">
+                    <button onclick="adicionarAoCarrinho(this, 'Bolsa Térmica Premium 8L', 54.90)">Adicionar ao Carrinho</button>
+                </div>
+                <div class="produto">
+                    <img src="https://cdn-icons-png.flaticon.com/512/1046/1046876.png" alt="Saco Térmico Delivery">
+                    <h3>Saco Térmico Delivery 10L</h3>
+                    <p>Ideal para entregas de alimentos, mantém a temperatura por mais tempo.</p>
+                    <div class="preco">R$ 24,90</div>
+                    <input type="number" min="1" value="1" class="quantidade-input" style="width:60px; margin-bottom:8px; text-align:center; border-radius:5px; border:1px solid #ccc;">
+                    <button onclick="adicionarAoCarrinho(this, 'Saco Térmico Delivery 10L', 24.90)">Adicionar ao Carrinho</button>
+                </div>
+                <div class="produto">
+                    <img src="https://cdn-icons-png.flaticon.com/512/1046/1046878.png" alt="Caixa Térmica Compacta">
+                    <h3>Caixa Térmica Compacta 5L</h3>
+                    <p>Compacta, leve e fácil de transportar. Ideal para pequenas refeições e lanches.</p>
+                    <div class="preco">R$ 29,90</div>
+                    <input type="number" min="1" value="1" class="quantidade-input" style="width:60px; margin-bottom:8px; text-align:center; border-radius:5px; border:1px solid #ccc;">
+                    <button onclick="adicionarAoCarrinho(this, 'Caixa Térmica Compacta 5L', 29.90)">Adicionar ao Carrinho</button>
+                </div>
+                <div class="produto">
+                    <img src="https://cdn-icons-png.flaticon.com/512/1046/1046881.png" alt="Bolsa Térmica Fitness">
+                    <h3>Bolsa Térmica Fitness 3L</h3>
+                    <p>Perfeita para marmitas e refeições saudáveis no dia a dia.</p>
+                    <div class="preco">R$ 22,90</div>
+                    <input type="number" min="1" value="1" class="quantidade-input" style="width:60px; margin-bottom:8px; text-align:center; border-radius:5px; border:1px solid #ccc;">
+                    <button onclick="adicionarAoCarrinho(this, 'Bolsa Térmica Fitness 3L', 22.90)">Adicionar ao Carrinho</button>
+                </div>
+
+                
+
+    <script>
+    </script>
+            </div>
+        </section>
+        <section id="compra">
+            <h2>Como Comprar</h2>
+            <p style="text-align:center;">Escolha o produto desejado e clique em "Comprar". Você será direcionado para o WhatsApp para finalizar a compra com nossa equipe.</p>
+        </section>
+        <section id="contato">
+            <h2>Entre em Contato</h2>
+            <form onsubmit="enviarContato(event)">
+                <input type="text" name="nome" placeholder="Seu nome" required>
+                <input type="tel" name="DDD + telefone" placeholder="DDD + telefone" required> 
+                <textarea name="mensagem" placeholder="Gostaria de mais informações" rows="4" ></textarea> 
+                <button type="submit">Enviar</button>
+            </form>
+            <script>
+        function enviarContato(event) {
+            event.preventDefault();
+            const form = event.target;
+            const nome = form.nome.value;
+            const telefone = form['DDD + telefone'].value;
+            const mensagem = encodeURIComponent(`Olá! Meu nome é ${nome}, meu telefone é ${telefone}. Gostaria de mais informações sobre ${form.mensagem.value}.`);
+            window.open(`https://wa.me/5548984317990?text=${mensagem}`, '_blank');
+        }
+            </script>
+           
+        </section>
+    </div>
+    <footer>
+      2025 ALM Embalagens. Todos os direitos reservados.
+    </footer>
+</body>
+<script>
+// Carrinho de compras
+let carrinho = [];
+function adicionarAoCarrinho(btn, produto, preco) {
+    const input = btn.parentElement.querySelector('.quantidade-input');
+    const quantidade = input && input.value ? parseInt(input.value) : 1;
+    const idx = carrinho.findIndex(item => item.nome === produto);
+    if (idx > -1) {
+        carrinho[idx].quantidade += quantidade;
+    } else {
+        carrinho.push({ nome: produto, quantidade, preco });
+    }
+    atualizarCarrinho();
+}
+function atualizarCarrinho() {
+    document.getElementById('cart-count').textContent = carrinho.reduce((a,b)=>a+b.quantidade,0);
+    const ul = document.getElementById('cart-list');
+    ul.innerHTML = '';
+    if (carrinho.length === 0) {
+        ul.innerHTML = '<li style="text-align:center;color:#888;">Seu carrinho está vazio.</li>';
+    } else {
+        carrinho.forEach((item, i) => {
+            ul.innerHTML += `<li>${item.nome} <span style='color:#005baa;font-weight:bold;font-size:0.95em;display:inline-block;margin-left:6px;'>x${item.quantidade}</span> <span style='color:#444;font-size:0.95em;font-weight:bold;display:inline-block;margin-left:4px;'>R$ ${(item.preco*item.quantidade).toFixed(2)}</span> <button class='remove-btn' onclick='removerDoCarrinho(${i})'>Remover</button></li>`;
+        });
+        // Adiciona o total geral
+        const total = carrinho.reduce((soma, item) => soma + item.preco * item.quantidade, 0);
+    ul.innerHTML += `<li style='border-top:1px solid #eee;margin-top:8px;padding-top:8px;text-align:center;font-size:1.08em; justify-content: center'><b>Total: <span style='color:#005baa;'>R$ ${total.toFixed(2)}</span></b></li>`;
+    }
+}
+function removerDoCarrinho(idx) {
+    carrinho.splice(idx,1);
+    atualizarCarrinho();
+}
+function abrirCarrinho() {
+    atualizarCarrinho();
+    document.getElementById('cart-modal-bg').style.display = 'flex';
+}
+function fecharCarrinho() {
+    document.getElementById('cart-modal-bg').style.display = 'none';
+}
+function finalizarCompra() {
+    if (carrinho.length === 0) return;
+    let mensagem = 'Olá! Gostaria de comprar:';
+    let total = 0;
+    carrinho.forEach(item => {
+        mensagem += `\n- ${item.nome} (Quantidade: ${item.quantidade})`;
+        total += item.preco * item.quantidade;
+    });
+    mensagem += `\nTotal da compra: R$ ${total.toFixed(2)}`;
+    window.open(`https://wa.me/5548984317990?text=${encodeURIComponent(mensagem)}`,'_blank');
+}
+</script>
+<script>
+// Splash screen logic
+window.addEventListener('DOMContentLoaded', function() {
+    setTimeout(function() {
+        document.getElementById('splash').style.opacity = 0;
+        setTimeout(function() {
+            document.getElementById('splash').style.display = 'none';
+            document.getElementById('site-content').style.display = '';
+        }, 500);
+    }, 2000);
+});
+</script>
+</html>
